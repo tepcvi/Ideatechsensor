@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idea Tech | Smart Window with Sensors</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+  :root {
+    --primary: #00BFFF;      /* Modern blue accent */
+    --secondary: #f8f9fa;    /* Light background */
+    --dark: #212529;         /* Dark text */
+    --light: #ffffff;        /* White */
+    --muted: #6c757d;        /* Muted text */
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    scroll-behavior: smooth;
+    background: var(--secondary);
+    color: var(--dark);
+  }
+
+  /* Navbar */
+  .navbar {
+    background: var(--light);
+    border-bottom: 1px solid #dee2e6;
+  }
+  .navbar .nav-link {
+    color: var(--dark);
+    transition: 0.3s;
+  }
+  .navbar .nav-link:hover {
+    color: var(--primary);
+  }
+  .navbar-brand {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    padding: 80px 0;
+    background: var(--secondary);
+  }
+  .hero-text h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .hero-text p {
+    color: var(--dark);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--light);
+    border-radius: 5px;
+    padding: 10px 25px;
+    font-weight: 500;
+    text-shadow: none;
+    transition: 0.3s;
+  }
+  .btn-primary:hover {
+    background-color: #0056b3;
+    color: var(--light);
+  }
+  .hero-img {
+    width: 70%;
+    max-width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.2);
+    transition: transform 0.3s ease;
+  }
+  .hero-img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+  }
+
+  /* Features & Team Cards */
+  .team-member-img {
+  width: 180px;               /* Increase image size */
+  height: 180px;
+  object-fit: cover;          /* Keeps image centered and neat */
+  border-radius: 50%;         /* Circular shape */
+  border: 4px solid var(--primary, #0d6efd);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member-img:hover {
+  transform: scale(1.08);     /* Zoom-in on hover */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.team-member-card {
+  transition: transform 0.3s ease;
+}
+
+.team-member-card:hover {
+  transform: translateY(-5px);
+}
+
+.team-member-role {
+  font-weight: 500;
+  color: var(--primary, #0d6efd);
+}
+
+  /* FAQ Accordion */
+  .accordion-button {
+    background: var(--light);
+    color: var(--dark);
+    font-weight: 500;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+  }
+  .accordion-button:focus {
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+  }
+  .accordion-button:not(.collapsed) {
+    background-color: var(--primary);
+    color: var(--light);
+  }
+  .accordion-body {
+    background: #f1f3f5;
+    color: var(--dark);
+  }
+
+  /* Setup Steps */
+  .step-number {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--light);
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--light);
+    color: var(--dark);
+    border-top: 1px solid #dee2e6;
+    padding: 20px 0;
+  }
+
+  /* Back to top */
+  .back-to-top {
+    background: var(--primary);
+    color: var(--light);
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,123,255,0.3);
+    transition: 0.3s;
+  }
+  .back-to-top:hover {
+    transform: scale(1.1);
+  }
+
+  /* Scroll animations */
+  [data-animate] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+  }
+  [data-animate].visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  </style>
+</head>
+
+<body id="top">
+ <!-- Navigation -->
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#top">
+      <!-- Bigger black circular logo -->
+      <div style="
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        transition: transform 0.3s, box-shadow 0.3s;
+      ">
+        <img src="IdeaTech.jpg" alt="Idea Tech Logo" style="width: 70px; height: 70px; border-radius: 50%;">
+      </div>
+      <span style="font-size: 1.8rem; font-weight: 700; color: var(--primary);">Idea Tech</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <div class="navbar-nav">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#team">Our Team</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#setup">Setup</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center" data-animate>
+        <div class="col-md-6 hero-text">
+          <h1>Smart Window with Sensors</h1>
+          <p class="my-4">
+            Experience the future of home automation with Idea Tech’s Smart Window — powered by LDR, Gas, Rain, and Ultrasonic sensors. Automatically opens or closes based on weather, light, and safety conditions.
+          </p>
+          <a href="#features" class="btn btn-primary btn-lg">Explore Features</a>
+        </div>
+        <div class="col-md-6 text-center">
+          <img src="window.jpg" alt="Smart Window Product" class="hero-img" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-5">
+    <div class="container text-center" data-animate>
+      <h2 class="fw-bold mb-3">Key Features</h2>
+      <p class="text-muted mb-5">Discover what makes the Smart Window truly intelligent</p>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="feature-card">
+            <div class="mb-3 fs-2">💡</div>
+            <h5>LDR & Gas Sensors</h5>
+            <p>Detects light intensity and gas presence for energy-efficient and safe operation.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-card">
+            <div class="mb-3 fs-2">🌧️</div>
+            <h5>Rain & Ultrasonic Sensors</h5>
+            <p>Automatically closes during rainfall and detects object distance for smooth control.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-card">
+            <div class="mb-3 fs-2">⚙️</div>
+            <h5>Motor Control Calibration</h5>
+            <p>Improved motor accuracy for reliable window movement and system responsiveness.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-card">
+            <div class="mb-3 fs-2">🪟</div>
+            <h5>Automatic Window System</h5>
+            <p>Fully motorized system that opens or closes automatically based on environment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <!-- Our Team Section -->
+<!-- Our Team Section -->
+<section id="team" class="py-5 bg-white">
+  <div class="container">
+    <div class="section-title-container text-center mb-5">
+      <h2 class="text-center" style="color: var(--dark); font-weight: 700;">Our Team</h2>
+      <p class="text-muted">The innovators behind Idea Tech Smart Window</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <!-- Team Member 1 -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card team-member-card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <img src="bry.jpg" alt="Bryan U. Pabatang" class="team-member-img"
+                 onerror="this.src='https://via.placeholder.com/200x200.png?text=Member'; this.onerror='';">
+            <h5 class="card-title mt-3" style="color: var(--dark); font-weight: 600;">Bryan U. Pabatang</h5>
+            <span class="team-member-role role-hacker d-block mb-2">Hacker</span>
+            <p class="card-text small">Responsible for integrating sensors, coding logic, and ensuring the Smart Window responds intelligently to light, rain, and obstacles.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Repeat for other members -->
+      <!-- Team Member 2 -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card team-member-card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <img src="solacito.jpg" alt="Regnier J. Solacito" class="team-member-img"
+                 onerror="this.src='https://via.placeholder.com/200x200.png?text=Member'; this.onerror='';">
+            <h5 class="card-title mt-3" style="color: var(--dark); font-weight: 600;">Regnier J. Solacito</h5>
+            <span class="team-member-role role-hipster d-block mb-2">Hustler</span>
+            <p class="card-text small">Handles documentation, organization, and reporting for the Smart Window project.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Member 3 -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card team-member-card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <img src="dosado.jpg" alt="Dosado Christian Jay J." class="team-member-img"
+                 onerror="this.src='https://via.placeholder.com/200x200.png?text=Member'; this.onerror='';">
+            <h5 class="card-title mt-3" style="color: var(--dark); font-weight: 600;">Dosado Christian Jay J.</h5>
+            <span class="team-member-role role-hustler d-block mb-2">Hipster</span>
+            <p class="card-text small">Focuses on design and layout, making the Smart Window visually appealing and user-friendly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Member 4 -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card team-member-card h-100 border-0 shadow-sm">
+          <div class="card-body text-center p-4">
+            <img src="ivan.jpg" alt="John Iverson" class="team-member-img"
+                 onerror="this.src='https://via.placeholder.com/200x200.png?text=Member'; this.onerror='';">
+            <h5 class="card-title mt-3" style="color: var(--dark); font-weight: 600;">John Iverson</h5>
+            <span class="team-member-role role-hustler d-block mb-2">Hustler</span>
+            <p class="card-text small">Manages the financial aspects and cost efficiency of the Smart Window project.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+
+</style>
+
+
+<!-- Product Specifications -->
+<section id="specifications" class="py-5">
+  <div class="container" data-animate>
+    <div class="row mt-5 g-4">
+      <div class="col-12 mb-4 text-center">
+        <h4 class="fw-bold" style="color: var(--dark);">Powered by Idea Tech</h4>
+        <div class="d-flex justify-content-center">
+          <div class="divider" style="width: 80px; height: 3px; background: linear-gradient(to right, var(--primary), #0056b3); border-radius: 3px;"></div>
+        </div>
+      </div>
+
+      <!-- Technical Specifications -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; background: linear-gradient(to bottom right, rgba(255,255,255,1), rgba(0,191,255,0.05));">
+          <div class="card-body p-4">
+            <h5 class="card-title mb-4 fw-bold" style="color: var(--dark); border-bottom: 2px solid rgba(0,191,255,0.3); padding-bottom: 10px;">
+              <span style="font-size: 1.5rem; color: var(--primary); margin-right: 10px;">💡</span>
+              Technical Specifications
+            </h5>
+            <div class="specs-list">
+              <div class="spec-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Power Supply:</span>
+                <span>3.7 volt battery 3 pieces</span>
+              </div>
+              <div class="spec-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Controller:</span>
+                <span>Arduino Uno R3</span>
+              </div>
+              <div class="spec-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Motor Driver:</span>
+                <span>L298N Dual H-Bridge</span>
+              </div>
+              <div class="spec-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Motor:</span>
+                <span>12V DC Motor (Window Actuator)</span>
+              </div>
+              <div class="spec-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Sensors:</span>
+                <span>Ultrasonic, LDR, Rain, MQ-2 Gas Sensor</span>
+              </div>
+              <div class="spec-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Alert System:</span>
+                <span>Active Buzzer (Smoke/Gas Warning)</span>
+              </div>
+              <div class="spec-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Display:</span>
+                <span>Serial Monitor Output</span>
+              </div>
+              <div class="spec-row d-flex align-items-center">
+                <span class="me-3" style="color: var(--primary);">✅</span>
+                <span class="fw-bold" style="width: 160px;">Hand Gesture Range:</span>
+                <span>Up to 20 cm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Environmental Benefits -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid var(--dark); border-radius: 0 10px 10px 0; background: linear-gradient(to bottom right, rgba(255,255,255,1), rgba(30,30,30,0.05));">
+          <div class="card-body p-4">
+            <h5 class="card-title mb-4 fw-bold" style="color: var(--dark); border-bottom: 2px solid rgba(0,0,0,0.2); padding-bottom: 10px;">
+              <span style="font-size: 1.5rem; color: var(--primary); margin-right: 10px;">🌱</span>
+              Environmental Benefits
+            </h5>
+            <div class="benefits-list">
+              <div class="benefit-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: #28a745; width: 24px; text-align: center;">🌍</span>
+                <span>Energy Efficient Automation — Automatically closes during rain or darkness, saving energy.</span>
+              </div>
+              <div class="benefit-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: #17a2b8; width: 24px; text-align: center;">💨</span>
+                <span>Improves Air Circulation — Opens when gas or smoke is detected, enhancing air quality.</span>
+              </div>
+              <div class="benefit-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: #6f42c1; width: 24px; text-align: center;">♻️</span>
+                <span>Sustainable Design — Uses reusable electronic components and low-power operation.</span>
+              </div>
+              <div class="benefit-row d-flex align-items-center mb-3 pb-2 border-bottom border-light">
+                <span class="me-3" style="color: #dc3545; width: 24px; text-align: center;">🔥</span>
+                <span>Prevents Heat and Smoke Build-Up — Activates emergency ventilation in hazardous environments.</span>
+              </div>
+              <div class="benefit-row d-flex align-items-center">
+                <span class="me-3" style="color: var(--primary); width: 24px; text-align: center;">💡</span>
+                <span>Smart Power Usage — Operates only when sensors detect changes, reducing power waste.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-5">
+    <div class="container" data-animate>
+      <h2 class="fw-bold text-center mb-4">Frequently Asked Questions</h2>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+              What is the main purpose of your Smart Window with Sensors?
+            </button>
+          </h2>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+            The main purpose of our Smart Window is to automatically open or close the window based on environmental changes. It helps improve comfort, safety, and convenience using simple hardware — without needing Wi-Fi or a mobile app. It’s designed mainly for home or school use to show how automation can make daily living easier.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+              Does your Smart Window really work without the internet or Wi-Fi?
+            </button>
+          </h2>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+             Yes. The system is completely offline. It uses Arduino to process all sensor data locally. This means it still works during power interruptions (when powered by a battery) and doesn’t rely on any online connection — making it reliable and low-cost.
+            </div>
+          </div>
+        </div>
+        
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+              What safety features are included?
+            </button>
+          </h2>
+          <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Ultrasonic sensors prevent window closure if objects or people are detected, ensuring safety at all times.
+            </div>
+          </div>
+        </div>
+
+         <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+              What challenges did you face while building the project?
+            </button>
+          </h2>
+          <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              We had a few challenges like sensor calibration, unstable motor movement, and power limitations. Sometimes, the sensors gave false readings due to light reflection or noise. We fixed this by adjusting delays, calibrating the sensors carefully, and testing the system multiple times to get consistent results.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup Steps -->
+  <section id="setup" class="py-5">
+    <div class="container" data-animate>
+      <h2 class="fw-bold text-center mb-4">Easy Setup</h2>
+      <div class="row g-4 justify-content-center text-center">
+        <div class="col-md-3">
+          <div class="step-number">1</div>
+          <h5>Install Hardware</h5>
+          <p>Mount the window motor and sensors on your window frame.</p>
+        </div>
+        <div class="col-md-3">
+          <div class="step-number">2</div>
+          <h5>Connect System</h5>
+          <p>Connect to your Wi-Fi and sync with the Idea Tech mobile app.</p>
+        </div>
+        <div class="col-md-3">
+          <div class="step-number">3</div>
+          <h5>Enjoy Automation</h5>
+          <p>Your smart window will now automatically operate based on environment conditions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="text-center text-lg-start bg-dark text-white pt-5 pb-3">
+  <div class="container text-md-start">
+    <div class="row text-md-start">
+
+      <!-- Company Info -->
+      <div class="col-md-4 col-lg-4 col-xl-4 mx-auto mb-4">
+        <h5 class="fw-bold text-uppercase mb-3">🌙 Idea Tech</h5>
+        <p>
+          Innovative smart window solutions for a safer, smarter, and more comfortable environment.
+        </p>
+        <p><i class="bi bi-geo-alt-fill me-2"></i>Cannery Site, Polomolok, South Cotabato</p>
+        <p><i class="bi bi-envelope-fill me-2"></i>ideatech@gmail.com</p>
+        <p><i class="bi bi-phone-fill me-2"></i>09103346285</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-4">
+        <h5 class="fw-bold text-uppercase mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#features" class="text-white text-decoration-none">Features</a></li>
+          <li><a href="#team" class="text-white text-decoration-none">Our Team</a></li>
+          <li><a href="#faq" class="text-white text-decoration-none">FAQ</a></li>
+          <li><a href="#setup" class="text-white text-decoration-none">Setup Guide</a></li>
+          <li><a href="#shop" class="text-white text-decoration-none">Shop Now</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+        <h5 class="fw-bold text-uppercase mb-3">Follow Us</h5>
+        <p>Stay connected with us on social media</p>
+        <div class="d-flex justify-content-center justify-content-md-start gap-3">
+          <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-white fs-4"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="border-secondary my-3">
+
+  <div class="text-center">
+    <p class="mb-0">&copy; 2025 Idea Tech. All rights reserved.</p>
+    <p>Design by IdeaTech</p>
+  </div>
+</footer>
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  // Scroll animation
+  const elements = document.querySelectorAll('[data-animate]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, {threshold: 0.1});
+  elements.forEach(el => observer.observe(el));
+
+  // Back to top button
+  const btn = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) btn.style.display = 'block';
+    else btn.style.display = 'none';
+  });
+  </script>
+</body>
+</html>
